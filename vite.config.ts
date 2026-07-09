@@ -9,7 +9,7 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 export default defineConfig({
   vite: {
     preview: {
-      allowedHosts: ["boris-tools-boris-keynotes.valwa8.easypanel.host"],
+      allowedHosts: [".easypanel.host", "localhost", "127.0.0.1"],
     },
   },
   tanstackStart: {
