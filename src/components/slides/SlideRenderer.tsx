@@ -2,19 +2,32 @@ import { deckMeta, type DeckSlide } from "@/content/deck";
 import { Divider, Kicker, NumberMark, Tag } from "@/components/deck/primitives";
 import { SlideLayout } from "@/components/deck/SlideLayout";
 
-export function SlideRenderer({ slide, index, total }: { slide: DeckSlide; index: number; total: number }) {
+export function SlideRenderer({
+  slide,
+  index,
+  total,
+}: {
+  slide: DeckSlide;
+  index: number;
+  total: number;
+}) {
   switch (slide.template) {
     case "cover":
       return (
-        <SlideLayout index={index} total={total} background={slide.background}>
+        <SlideLayout
+          index={index}
+          total={total}
+          background={slide.background}
+          showChrome={slide.showChrome}
+        >
           <div className="relative flex h-full flex-col justify-between">
             <div className="grid items-center gap-12 pr-8 [grid-template-columns:minmax(0,0.95fr)_minmax(520px,0.85fr)]">
               <div className="max-w-[980px] space-y-10">
                 <Kicker>{slide.kicker}</Kicker>
-                <h1 className="max-w-[920px] whitespace-pre-line text-[88px] leading-[0.93] font-extrabold tracking-[-0.056em]">
+                <h1 className="max-w-[860px] whitespace-pre-line text-[74px] leading-[0.93] font-extrabold tracking-[-0.054em]">
                   {renderMarkedText(slide.headline)}
                 </h1>
-                <p className="max-w-[820px] text-[36px] leading-[1.12] tracking-[-0.03em] text-[color:var(--boris-graphite)]">
+                <p className="max-w-[760px] text-[30px] leading-[1.12] tracking-[-0.028em] text-[color:var(--boris-graphite)]">
                   {renderMarkedText(slide.subheadline)}
                 </p>
               </div>
@@ -47,7 +60,10 @@ export function SlideRenderer({ slide, index, total }: { slide: DeckSlide; index
               <h2 className="slide-title max-w-[1180px]">{renderMarkedText(slide.headline)}</h2>
               <div className="space-y-6">
                 {slide.paragraphs.map((paragraph) => (
-                  <p key={paragraph} className="slide-body-lg max-w-[980px] text-[color:var(--boris-graphite)]">
+                  <p
+                    key={paragraph}
+                    className="slide-body-lg max-w-[980px] text-[color:var(--boris-graphite)]"
+                  >
                     {renderMarkedText(paragraph)}
                   </p>
                 ))}
@@ -101,7 +117,9 @@ export function SlideRenderer({ slide, index, total }: { slide: DeckSlide; index
             ) : null}
             <div className="relative z-10 max-w-[1460px] space-y-10">
               <Kicker className="text-[color:var(--boris-orange)]">{slide.kicker}</Kicker>
-              <h2 className="slide-title-lg max-w-[1380px] whitespace-pre-line">{renderMarkedText(slide.headline)}</h2>
+              <h2 className="slide-title-lg max-w-[1380px] whitespace-pre-line">
+                {renderMarkedText(slide.headline)}
+              </h2>
               <p className="slide-body-lg max-w-[1040px] text-[color:var(--boris-cream)]/82">
                 {renderMarkedText(slide.body)}
               </p>
@@ -139,9 +157,13 @@ export function SlideRenderer({ slide, index, total }: { slide: DeckSlide; index
           <div className="flex h-full flex-col">
             <div className="space-y-8">
               <Kicker>{slide.kicker}</Kicker>
-              <h2 className="slide-title max-w-[1240px] whitespace-pre-line">{renderMarkedText(slide.headline)}</h2>
+              <h2 className="slide-title max-w-[1240px] whitespace-pre-line">
+                {renderMarkedText(slide.headline)}
+              </h2>
             </div>
-            <div className={`mt-12 grid flex-1 ${slide.cards.length === 3 ? "grid-cols-3 gap-8" : "grid-cols-2 gap-6"}`}>
+            <div
+              className={`mt-12 grid flex-1 ${slide.cards.length === 3 ? "grid-cols-3 gap-8" : "grid-cols-2 gap-6"}`}
+            >
               {slide.cards.map((card, cardIndex) => (
                 <div key={card.title} className="slide-tool-card flex flex-col justify-between">
                   <div>
@@ -174,7 +196,9 @@ export function SlideRenderer({ slide, index, total }: { slide: DeckSlide; index
               {slide.metrics.map((metric) => (
                 <div key={metric.label} className="slide-open-block flex flex-col justify-between">
                   <div className="space-y-4">
-                    <p className="slide-title-lg text-[color:var(--boris-orange)]">{metric.value}</p>
+                    <p className="slide-title-lg text-[color:var(--boris-orange)]">
+                      {metric.value}
+                    </p>
                     <p className="slide-subtitle">{metric.label}</p>
                   </div>
                   <p className="slide-body mt-8 max-w-[420px] text-[color:var(--boris-graphite)]">
@@ -255,7 +279,9 @@ export function SlideRenderer({ slide, index, total }: { slide: DeckSlide; index
                     <p className="slide-caption text-[color:var(--boris-orange-burnt)]">
                       {String(stepIndex + 1).padStart(2, "0")}
                     </p>
-                    <p className="slide-subtitle mt-4 max-w-[620px]">{renderMarkedText(step.title)}</p>
+                    <p className="slide-subtitle mt-4 max-w-[620px]">
+                      {renderMarkedText(step.title)}
+                    </p>
                     <p className="slide-body mt-5 max-w-[640px] text-[color:var(--boris-graphite)]">
                       {renderMarkedText(step.body)}
                     </p>
@@ -277,12 +303,17 @@ export function SlideRenderer({ slide, index, total }: { slide: DeckSlide; index
             </div>
             <div className="mt-14 grid flex-1 gap-8">
               {slide.questions.map((item, itemIndex) => (
-                <div key={item.question} className="grid grid-cols-[100px_1fr] gap-8 border-b border-[color:var(--boris-sand-dense)] pb-8">
+                <div
+                  key={item.question}
+                  className="grid grid-cols-[100px_1fr] gap-8 border-b border-[color:var(--boris-sand-dense)] pb-8"
+                >
                   <p className="slide-caption text-[color:var(--boris-orange-burnt)]">
                     {String(itemIndex + 1).padStart(2, "0")}
                   </p>
                   <div className="space-y-4">
-                    <p className="slide-subtitle max-w-[980px]">{renderMarkedText(item.question)}</p>
+                    <p className="slide-subtitle max-w-[980px]">
+                      {renderMarkedText(item.question)}
+                    </p>
                     <p className="slide-body max-w-[980px] text-[color:var(--boris-graphite)]">
                       {renderMarkedText(item.answer)}
                     </p>
@@ -351,7 +382,7 @@ export function SlideRenderer({ slide, index, total }: { slide: DeckSlide; index
             </div>
             <div className="mt-16 grid flex-1 grid-cols-2 gap-x-12 gap-y-10">
               {slide.items.map((item, itemIndex) => (
-                <div key={item.title} className="border-t-2 border-[color:var(--boris-orange)] pt-6">
+                <div key={item.title} className="slide-proof-card">
                   <p className="slide-caption text-[color:var(--boris-orange-burnt)]">
                     {String(itemIndex + 1).padStart(2, "0")}
                   </p>
@@ -369,25 +400,31 @@ export function SlideRenderer({ slide, index, total }: { slide: DeckSlide; index
     case "big-number":
       return (
         <SlideLayout index={index} total={total} background={slide.background}>
-          <div className="grid h-full grid-cols-[0.95fr_1.05fr] gap-16">
+          <div className="grid h-full grid-cols-[0.95fr_1.05fr] gap-14">
             <div className="flex flex-col justify-between">
               <div className="space-y-8">
                 <Kicker>{slide.kicker}</Kicker>
                 <div className="space-y-4">
-                  <p className="slide-title-xl leading-[0.9] text-[color:var(--boris-orange)]">{slide.value}</p>
-                  <p className="slide-subtitle max-w-[480px]">{renderMarkedText(slide.label)}</p>
+                  <p className="slide-title-xl leading-[0.9] text-[color:var(--boris-orange)]">
+                    {slide.value}
+                  </p>
+                  <p className="max-w-[500px] text-[34px] leading-[1.02] tracking-[-0.04em] text-[color:var(--boris-charcoal)]">
+                    {renderMarkedText(slide.label)}
+                  </p>
                 </div>
               </div>
-              <p className="slide-body-lg max-w-[620px] text-[color:var(--boris-graphite)]">{renderMarkedText(slide.body)}</p>
+              <p className="max-w-[620px] text-[28px] leading-[1.14] tracking-[-0.024em] text-[color:var(--boris-graphite)]">
+                {renderMarkedText(slide.body)}
+              </p>
             </div>
 
-            <div className="flex flex-col justify-end gap-8">
+            <div className="flex flex-col justify-end gap-6">
               {slide.imageSrc ? (
                 <div className="overflow-hidden rounded-[30px] border border-[color:rgba(95,90,83,0.12)] bg-[color:rgba(255,255,255,0.42)]">
                   <img
                     src={slide.imageSrc}
                     alt={slide.imageAlt ?? slide.label}
-                    className="h-[300px] w-full object-cover"
+                    className="h-[250px] w-full object-cover"
                   />
                 </div>
               ) : null}
@@ -396,7 +433,9 @@ export function SlideRenderer({ slide, index, total }: { slide: DeckSlide; index
                   <p className="slide-caption text-[color:var(--boris-orange-burnt)]">
                     {String(pointIndex + 1).padStart(2, "0")}
                   </p>
-                  <p className="slide-subtitle mt-4 max-w-[720px]">{renderMarkedText(point)}</p>
+                  <p className="mt-3 max-w-[720px] text-[30px] leading-[1.02] tracking-[-0.038em] text-[color:var(--boris-charcoal)]">
+                    {renderMarkedText(point)}
+                  </p>
                 </div>
               ))}
             </div>
@@ -407,33 +446,39 @@ export function SlideRenderer({ slide, index, total }: { slide: DeckSlide; index
     case "testimonial":
       return (
         <SlideLayout index={index} total={total} background={slide.background}>
-          <div className="grid h-full grid-cols-[0.92fr_1.08fr] items-start gap-10">
-            <div className="flex h-full flex-col justify-start gap-10 pt-6">
-              <div className="max-w-[760px] space-y-8">
+          <div className="grid h-full grid-cols-[0.84fr_1.16fr] items-start gap-12">
+            <div className="flex h-full flex-col justify-start gap-8 pt-6">
+              <div className="max-w-[700px] space-y-7">
                 <Kicker>{slide.kicker}</Kicker>
                 <p
-                  className={`max-w-[760px] whitespace-pre-line font-extrabold tracking-[-0.05em] text-[color:var(--boris-charcoal)] ${
-                    slide.imageSrc || slide.clientLogoSrc ? "text-[56px] leading-[0.94]" : "slide-title-lg"
+                  className={`max-w-[700px] whitespace-pre-line font-extrabold tracking-[-0.05em] text-[color:var(--boris-charcoal)] ${
+                    slide.imageSrc || slide.clientLogoSrc
+                      ? "text-[50px] leading-[0.94]"
+                      : "slide-title-lg"
                   }`}
                 >
                   {renderMarkedText(`“${slide.quote}”`)}
                 </p>
               </div>
 
-              <div className="space-y-3">
-                <p className="slide-kicker text-[color:var(--boris-orange-burnt)]">{slide.author}</p>
-                <p className="max-w-[520px] text-[34px] leading-[1.02] tracking-[-0.035em] text-[color:var(--boris-charcoal)]">
+              <div className="space-y-2">
+                <p className="slide-kicker text-[color:var(--boris-orange-burnt)]">
+                  {slide.author}
+                </p>
+                <p className="max-w-[520px] text-[30px] leading-[1.05] tracking-[-0.03em] text-[color:var(--boris-charcoal)]">
                   {renderMarkedText(slide.role)}
                 </p>
               </div>
             </div>
 
-            <div className="flex h-full flex-col justify-start gap-5 pt-12">
-              <div className="rounded-[34px] border border-[color:var(--boris-sand-dense)] bg-[color:rgba(255,255,255,0.52)] p-7">
+            <div className="flex h-full flex-col justify-start gap-5 pt-10">
+              <div className="rounded-[34px] border border-[color:var(--boris-sand-dense)] bg-[color:rgba(255,255,255,0.56)] p-7 shadow-[0_26px_68px_-48px_rgba(31,29,26,0.22)]">
                 <div className="space-y-5">
                   {slide.clientLogoSrc ? (
                     <div className="flex items-center justify-between gap-6">
-                      <p className="slide-caption text-[color:var(--boris-orange-burnt)]">comunidade parceira</p>
+                      <p className="slide-caption text-[color:var(--boris-orange-burnt)]">
+                        comunidade parceira
+                      </p>
                       <div className="flex h-[72px] min-w-[220px] items-center justify-end rounded-[18px] bg-white/80 px-5">
                         <img
                           src={slide.clientLogoSrc}
@@ -444,7 +489,9 @@ export function SlideRenderer({ slide, index, total }: { slide: DeckSlide; index
                     </div>
                   ) : slide.clientWordmark ? (
                     <div className="space-y-3">
-                      <p className="slide-caption text-[color:var(--boris-orange-burnt)]">comunidade parceira</p>
+                      <p className="slide-caption text-[color:var(--boris-orange-burnt)]">
+                        comunidade parceira
+                      </p>
                       <div className="inline-flex rounded-[18px] bg-white/80 px-5 py-3">
                         <p className="text-[30px] leading-none font-semibold tracking-[-0.05em] text-[color:var(--boris-charcoal)]">
                           {slide.clientWordmark}
@@ -454,7 +501,9 @@ export function SlideRenderer({ slide, index, total }: { slide: DeckSlide; index
                   ) : null}
 
                   <div className="slide-open-block flex-1">
-                    <p className="slide-body-lg max-w-[720px] text-[color:var(--boris-graphite)]">{renderMarkedText(slide.detail)}</p>
+                    <p className="max-w-[760px] text-[28px] leading-[1.22] tracking-[-0.022em] text-[color:var(--boris-graphite)]">
+                      {renderMarkedText(slide.detail)}
+                    </p>
                   </div>
                 </div>
 
@@ -463,8 +512,10 @@ export function SlideRenderer({ slide, index, total }: { slide: DeckSlide; index
                     <img
                       src={slide.imageSrc}
                       alt={slide.imageAlt ?? slide.author}
-                      className="h-[190px] w-full object-cover"
-                      style={slide.imagePosition ? { objectPosition: slide.imagePosition } : undefined}
+                      className="h-[210px] w-full object-cover"
+                      style={
+                        slide.imagePosition ? { objectPosition: slide.imagePosition } : undefined
+                      }
                     />
                   </div>
                 ) : null}
@@ -530,7 +581,9 @@ export function SlideRenderer({ slide, index, total }: { slide: DeckSlide; index
                 <Kicker>{slide.kicker}</Kicker>
                 <h2 className="slide-title max-w-[860px]">{renderMarkedText(slide.headline)}</h2>
               </div>
-              <p className="slide-body-lg max-w-[620px] text-[color:var(--boris-graphite)]">{renderMarkedText(slide.body)}</p>
+              <p className="slide-body-lg max-w-[620px] text-[color:var(--boris-graphite)]">
+                {renderMarkedText(slide.body)}
+              </p>
             </div>
 
             <div className="slide-image-frame flex h-full flex-col">
@@ -543,12 +596,16 @@ export function SlideRenderer({ slide, index, total }: { slide: DeckSlide; index
                   />
                 ) : (
                   <div className="slide-image-placeholder h-full">
-                    <p className="slide-kicker text-[color:var(--boris-orange-burnt)]">{slide.mediaLabel}</p>
+                    <p className="slide-kicker text-[color:var(--boris-orange-burnt)]">
+                      {slide.mediaLabel}
+                    </p>
                   </div>
                 )}
               </div>
               <div className="mt-5 border-t border-[color:rgba(95,90,83,0.14)] pt-4">
-                <p className="slide-caption text-[color:var(--boris-graphite)]">{renderMarkedText(slide.caption)}</p>
+                <p className="slide-caption text-[color:var(--boris-graphite)]">
+                  {renderMarkedText(slide.caption)}
+                </p>
               </div>
             </div>
           </div>
@@ -571,7 +628,9 @@ export function SlideRenderer({ slide, index, total }: { slide: DeckSlide; index
               ))}
             </div>
             <div className="mt-10 border-t-2 border-[color:var(--boris-orange)] pt-6">
-              <p className="slide-body max-w-[1120px] text-[color:var(--boris-graphite)]">{renderMarkedText(slide.footerNote)}</p>
+              <p className="slide-body max-w-[1120px] text-[color:var(--boris-graphite)]">
+                {renderMarkedText(slide.footerNote)}
+              </p>
             </div>
           </div>
         </SlideLayout>
@@ -594,8 +653,12 @@ export function SlideRenderer({ slide, index, total }: { slide: DeckSlide; index
                     {String(memberIndex + 1).padStart(2, "0")}
                   </p>
                   <p className="slide-subtitle mt-5">{renderMarkedText(member.name)}</p>
-                  <p className="slide-kicker mt-6 text-[color:var(--boris-orange-burnt)]">{renderMarkedText(member.role)}</p>
-                  <p className="slide-body mt-5 max-w-[620px] text-[color:var(--boris-graphite)]">{renderMarkedText(member.detail)}</p>
+                  <p className="slide-kicker mt-6 text-[color:var(--boris-orange-burnt)]">
+                    {renderMarkedText(member.role)}
+                  </p>
+                  <p className="slide-body mt-5 max-w-[620px] text-[color:var(--boris-graphite)]">
+                    {renderMarkedText(member.detail)}
+                  </p>
                 </div>
               ))}
             </div>
@@ -618,13 +681,20 @@ export function SlideRenderer({ slide, index, total }: { slide: DeckSlide; index
                   className={`slide-pricing-card ${plan.highlight ? "slide-pricing-card--highlight" : ""}`}
                 >
                   <div className="space-y-4">
-                    {plan.highlight ? <span className="slide-pricing-pill">mais indicado</span> : null}
+                    {plan.highlight ? (
+                      <span className="slide-pricing-pill">mais indicado</span>
+                    ) : null}
                     <p className="slide-subtitle">{renderMarkedText(plan.name)}</p>
-                    <p className={`slide-pricing-price ${plan.highlight ? "text-[color:var(--boris-orange)]" : ""}`}>
+                    <p
+                      className={`slide-pricing-price ${plan.highlight ? "text-[color:var(--boris-orange)]" : ""}`}
+                    >
                       {plan.price}
                     </p>
                   </div>
-                  <p className="slide-body mt-10 max-w-[420px] text-[color:var(--boris-graphite)]">{renderMarkedText(plan.detail)}</p>
+                  <p className="slide-body mt-10 max-w-[420px] text-[color:var(--boris-graphite)]">
+                    {renderMarkedText(plan.detail)}
+                  </p>
+                  <div className="slide-pricing-bar" />
                 </div>
               ))}
             </div>
@@ -649,29 +719,41 @@ export function SlideRenderer({ slide, index, total }: { slide: DeckSlide; index
 
     case "closing":
       return (
-        <SlideLayout index={index} total={total} background={slide.background}>
-          <div className="flex h-full flex-col justify-center gap-12">
+        <SlideLayout
+          index={index}
+          total={total}
+          background={slide.background}
+          showChrome={slide.showChrome}
+        >
+          <div className="flex h-full flex-col justify-center gap-8">
             <div className="space-y-8">
               <Kicker className="text-[color:var(--boris-orange)]">{slide.kicker}</Kicker>
-              <h2 className="max-w-[1360px] whitespace-pre-line text-[92px] leading-[0.96] font-extrabold tracking-[-0.05em] text-[color:var(--boris-cream)]">
+              <h2 className="max-w-[1180px] whitespace-pre-line text-[72px] leading-[0.95] font-extrabold tracking-[-0.048em] text-[color:var(--boris-cream)]">
                 {renderMarkedText(slide.headline)}
               </h2>
             </div>
 
-            <div className="space-y-8">
+            <div className="space-y-6">
               <Divider className="bg-[color:var(--boris-cream)]/14" />
               <div className="grid grid-cols-[1fr_auto] items-end gap-12">
                 <div className="space-y-5">
-                  <p className="slide-kicker text-[color:var(--boris-orange)]">{deckMeta.presenter}</p>
-                  <p className="slide-subtitle text-[color:var(--boris-cream)]">{deckMeta.organization}</p>
-                  <p className="slide-body-lg max-w-[620px] text-[color:var(--boris-cream)]/78">
+                  <p className="slide-kicker text-[color:var(--boris-orange)]">
+                    {deckMeta.presenter}
+                  </p>
+                  <p className="slide-subtitle text-[color:var(--boris-cream)]">
+                    {deckMeta.organization}
+                  </p>
+                  <p className="max-w-[640px] text-[27px] leading-[1.18] tracking-[-0.022em] text-[color:var(--boris-cream)]/78">
                     {renderMarkedText(slide.body)}
                   </p>
                 </div>
 
-                <div className="space-y-4 text-right">
+                <div className="space-y-3 text-right">
                   {slide.contacts.map((contact) => (
-                    <p key={contact} className="slide-body text-[color:var(--boris-cream)]">
+                    <p
+                      key={contact}
+                      className="text-[21px] leading-[1.14] tracking-[-0.02em] text-[color:var(--boris-cream)]"
+                    >
                       {contact}
                     </p>
                   ))}
@@ -735,11 +817,7 @@ function ComparisonPanel({
     >
       {imageSrc ? (
         <div className="overflow-hidden rounded-[28px] border border-[color:rgba(95,90,83,0.12)] bg-[color:rgba(255,255,255,0.45)]">
-          <img
-            src={imageSrc}
-            alt={imageAlt ?? title}
-            className="h-[200px] w-full object-cover"
-          />
+          <img src={imageSrc} alt={imageAlt ?? title} className="h-[200px] w-full object-cover" />
         </div>
       ) : null}
       <p className="max-w-[520px] text-[40px] leading-[0.98] font-semibold tracking-[-0.04em] text-[color:var(--boris-charcoal)]">

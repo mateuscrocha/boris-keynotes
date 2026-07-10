@@ -267,10 +267,11 @@ export const slides: DeckSlide[] = [
     title: "abertura",
     template: "cover",
     background: "cream",
+    showChrome: false,
     kicker: "Bóris para comunidades pagas",
-    headline: "Quando o valor da sua comunidade\nfica opaco,\na retenção começa a cair.",
+    headline: "Quando o valor da comunidade\nfica opaco,\na retenção sofre.",
     subheadline:
-      "O Bóris transforma conversa em leitura acionável para ajudar sua operação a aumentar valor percebido, ativação e retenção.",
+      "O Bóris transforma conversa em leitura acionável para ajudar sua operação a sustentar valor percebido e retenção.",
     imageSrc: "/generated/boris/boris-slide-command-center-clean.png",
     imageAlt: "Bóris diante de uma central de leitura operacional",
     tags: ["retenção", "valor percebido"],
@@ -297,8 +298,7 @@ export const slides: DeckSlide[] = [
     kicker: "Tese central",
     value: "1",
     label: "sinal ignorado já basta\npara o valor percebido cair",
-    body:
-      "Em uma comunidade paga, a saída raramente começa no pagamento. Ela começa quando o valor deixa de ficar claro no dia a dia.",
+    body: "Em uma comunidade paga, a saída raramente começa no pagamento. Ela começa quando o valor deixa de ficar claro no dia a dia.",
     imageSrc: "/generated/boris/boris-slide-03-signals-v2.png",
     imageAlt: "Bóris observando sinais e padrões da comunidade",
     supportingPoints: [
@@ -313,7 +313,8 @@ export const slides: DeckSlide[] = [
     template: "comparison-plus",
     background: "cream",
     kicker: "A virada que importa",
-    headline: "O Bóris não entra para automatizar tudo.\nEntra para dar clareza de leitura ao grupo.",
+    headline:
+      "O Bóris não entra para automatizar tudo.\nEntra para dar clareza de leitura ao grupo.",
     leftTitle: "Sem Bóris",
     leftBody:
       "A comunidade conversa, mas a operação ainda depende de percepção, memória e reação tardia.",
@@ -324,8 +325,7 @@ export const slides: DeckSlide[] = [
       "A conversa vira leitura acionável: temas aparecem, sinais ficam visíveis e a operação ganha direção.",
     rightImageSrc: "/generated/boris/boris-slide-04-group-with-boris-v3.png",
     rightImageAlt: "Bóris interagindo com uma comunidade ativa e conectada",
-    recommendation:
-      "O valor aparece quando a conversa passa a orientar decisão.",
+    recommendation: "O valor aparece quando a conversa passa a orientar decisão.",
   },
   {
     id: 5,
@@ -361,8 +361,7 @@ export const slides: DeckSlide[] = [
     background: "charcoal",
     kicker: "O grupo como fonte de leitura",
     headline: "O Bóris precisa entrar\ncomo presença de leitura,\nnão como mais ruído.",
-    body:
-      "Na sua operação, o valor cresce quando o Bóris escuta melhor a comunidade e devolve sinais com clareza prática.",
+    body: "Na sua operação, o valor cresce quando o Bóris escuta melhor a comunidade e devolve sinais com clareza prática.",
     imageSrc: "/generated/product-crops/group-messages-slide-crop.png",
     imageAlt: "Tela do Bóris mostrando a leitura do feed de mensagens do grupo",
     mediaLabel: "Leitura do grupo",
@@ -407,40 +406,36 @@ export const slides: DeckSlide[] = [
     background: "cream",
     kicker: "Caso real",
     quote:
-      "Quando a leitura do grupo fica clara, a curadoria deixa de reagir e passa a conduzir melhor a comunidade.",
+      "Quando a leitura do grupo fica mais clara, a curadoria para de correr atrás do fluxo e volta a conduzir a comunidade.",
     author: "B2Mamy",
-    role: "Exemplo de comunidade paga que precisava ganhar clareza de valor",
+    role: "Comunidade que precisava enxergar melhor dores recorrentes, contexto e temperatura do grupo",
     detail:
-      "Aqui, o Bóris funciona como camada de leitura: transforma conversa dispersa em sinais acionáveis para pauta, encontros e decisões de relacionamento.",
+      "No piloto, a conversa começa a virar leitura útil para pauta, relacionamento e ação de retenção, em vez de continuar só como volume difícil de interpretar.",
     clientWordmark: "B2Mamy",
     imageSrc: "/generated/boris/boris-slide-08-b2mamy-proof-v3.png",
     imageAlt: "Bóris interagindo com uma comunidade engajada",
     imagePosition: "72% center",
     evidencePoints: [
-      "mais clareza sobre dores recorrentes",
-      "curadoria guiada por sinais reais",
-      "ação antes do churn",
+      "leitura mais clara de recorrência",
+      "curadoria com menos reação tardia",
+      "mais contexto antes da decisão",
     ],
   },
   {
     id: 9,
     title: "sinais de valor",
-    template: "testimonial",
+    template: "big-number",
     background: "sand",
-    kicker: "O que você precisa sentir rápido",
-    quote:
-      "Agora eu consigo enxergar o grupo e agir antes.",
-    author: "Sinal de valor esperado",
-    role: "Como essa experiência precisa soar para você depois do primeiro ciclo",
-    detail:
-      "Valor percebido aparece quando a leitura do Bóris já muda decisão, prioridade e ritual da sua operação.",
+    kicker: "O que precisa mudar logo no começo",
+    value: "3",
+    label: "sinais de que a leitura\ncomeçou a gerar valor",
+    body: "O sinal certo não é o grupo parecer mais organizado. É sua operação começar a decidir melhor, reagir antes e conduzir com mais clareza.",
     imageSrc: "/generated/boris/boris-slide-09-value-signals-v2.png",
     imageAlt: "Bóris lendo sinais da comunidade para apoiar ação antecipada",
-    imagePosition: "82% center",
-    evidencePoints: [
-      "leitura antes do problema escalar",
-      "prioridade mais clara para a operação",
-      "decisão com mais confiança",
+    supportingPoints: [
+      "a equipe enxerga recorrência antes do problema escalar",
+      "a curadoria escolhe melhor o que vira ação",
+      "a liderança decide com mais contexto e menos improviso",
     ],
   },
   {
@@ -479,24 +474,27 @@ export const slides: DeckSlide[] = [
     title: "entrada comercial",
     template: "pricing",
     background: "cream",
-    kicker: "Modelo de entrada",
-    headline: "Uma forma simples\nde começar.",
+    kicker: "Modelo de entrada sugerido",
+    headline: "Começar pequeno.\nValidar rápido.\nDecidir com clareza.",
     plans: [
       {
         name: "Diagnóstico",
         price: "R$ 0",
-        detail: "Leitura inicial do grupo, da dor principal e do momento da sua operação antes de discutir escala.",
+        detail:
+          "Leitura inicial do grupo, da dor principal e do momento da sua operação para entender se existe aderência real antes de avançar.",
       },
       {
         name: "Trial seletivo",
         price: "7 dias",
-        detail: "Entrada guiada para uma comunidade com dor clara e decisão objetiva ao fim do primeiro ciclo.",
+        detail:
+          "Primeiro ciclo guiado em um grupo com dor clara para validar utilidade prática, devolutiva e ganho de leitura com baixo risco.",
         highlight: true,
       },
       {
         name: "Bóris Essencial",
         price: "R$ 150",
-        detail: "Por grupo por mês, ideal para primeira ativação com foco em retenção e valor percebido.",
+        detail:
+          "Por grupo por mês, para operações que já enxergaram valor no piloto e querem manter leitura contínua de retenção e valor percebido.",
       },
     ],
   },
@@ -514,7 +512,8 @@ export const slides: DeckSlide[] = [
       },
       {
         title: "Não resolve churn sozinho",
-        detail: "Ele ajuda sua equipe a enxergar melhor o grupo para agir antes, com mais contexto.",
+        detail:
+          "Ele ajuda sua equipe a enxergar melhor o grupo para agir antes, com mais contexto.",
       },
       {
         title: "Não precisa virar app pesado",
@@ -522,7 +521,8 @@ export const slides: DeckSlide[] = [
       },
       {
         title: "Precisa de uso recorrente",
-        detail: "O valor aparece quando sua operação incorpora a leitura do Bóris no ritual da comunidade.",
+        detail:
+          "O valor aparece quando sua operação incorpora a leitura do Bóris no ritual da comunidade.",
       },
     ],
   },
@@ -533,8 +533,7 @@ export const slides: DeckSlide[] = [
     background: "sand",
     kicker: "Leitura com presença",
     headline: "Quando sua comunidade é lida melhor,\na retenção depende menos\ndo improviso.",
-    body:
-      "Essa é a presença que o Bóris busca construir com você: clareza, calma operacional e capacidade de transformar conversa em direção.",
+    body: "Essa é a presença que o Bóris busca construir com você: clareza, calma operacional e capacidade de transformar conversa em direção.",
     imageSrc: "/generated/boris/boris-slide-closing-premium.png",
     imageAlt: "Bóris em uma cena de fechamento premium, sugerindo clareza e direção",
     mediaLabel: "Fechamento visual",
@@ -546,14 +545,14 @@ export const slides: DeckSlide[] = [
     title: "fechamento",
     template: "closing",
     background: "charcoal",
+    showChrome: false,
     kicker: "Próximo passo",
-    headline: "Se a sua comunidade já conversa,\no próximo passo é transformar isso\nem retenção.",
-    body:
-      "O Bóris faz mais sentido quando entra para aumentar valor percebido e reduzir leitura no escuro. A pergunta não é se o grupo fala. É se sua operação consegue transformar essa fala em permanência.",
+    headline: "Se a comunidade já conversa,\no próximo passo é transformar isso\nem retenção.",
+    body: "O Bóris entra para dar leitura ao que sua comunidade já produz todos os dias. A questão não é se existe conversa. É se a sua operação já consegue transformar essa conversa em permanência.",
     contacts: [
-      "diagnóstico inicial",
+      "diagnóstico inicial do grupo",
       "trial guiado de 7 dias",
-      "próxima conversa",
+      "decisão sobre continuidade",
     ],
   },
 ];
